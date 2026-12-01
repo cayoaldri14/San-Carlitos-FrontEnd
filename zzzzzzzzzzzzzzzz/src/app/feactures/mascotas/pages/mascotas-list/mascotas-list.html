@@ -1,0 +1,188 @@
+<div class="contenedor">
+
+  <!-- ENCABEZADO PRINCIPAL -->
+<header class="encabezado-principal">
+
+  <div class="encabezado-info">
+    <h1>Gestión de mascotas</h1>
+    <p>Administración y seguimiento de mascotas registradas</p>
+  </div>
+
+</header>
+
+  <!-- BUSCADOR -->
+  <section class="tarjeta-busqueda">
+
+    <div class="titulo-busqueda">
+      <mat-icon>search</mat-icon>
+      <strong>Buscar mascotas</strong>
+    </div>
+
+   <div class="campos-busqueda">
+
+  <!-- BUSCADOR -->
+  <mat-form-field appearance="outline" class="buscador">
+
+    <mat-label>Buscar mascota</mat-label>
+
+    <input
+      matInput
+      placeholder="Nombre, especie o propietario"
+      [(ngModel)]="filtro"
+      (keyup)="buscar($event)">
+
+    <mat-icon matSuffix>pets</mat-icon>
+
+  </mat-form-field>
+
+  <!-- BOTÓN NUEVA MASCOTA -->
+  <button
+    mat-flat-button
+    class="btn-nueva-mascota"
+    (click)="nuevo()">
+
+    <mat-icon>add</mat-icon>
+    Nueva mascota
+
+  </button>
+
+</div>
+
+  </section>
+
+  <!-- REGISTRO DE MASCOTAS -->
+  <section class="tarjeta-registro">
+
+    <div class="titulo-seccion">
+
+      <div class="numero-seccion">01</div>
+
+      <div>
+        <h2>Registro de mascotas</h2>
+        <p>Listado de mascotas registradas</p>
+      </div>
+
+      <mat-icon class="icono-seccion">pets</mat-icon>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="tabla-contenedor">
+
+      <table mat-table [dataSource]="dataSource">
+
+        <!-- ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let element">
+            <span class="numero-id">{{element.id}}</span>
+          </td>
+        </ng-container>
+
+        <!-- NOMBRE -->
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Mascota</th>
+          <td mat-cell *matCellDef="let element">
+            <div class="dato-mascota">
+              <mat-icon>pets</mat-icon>
+              <strong>{{element.nombre}}</strong>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- ESPECIE -->
+        <ng-container matColumnDef="especie">
+          <th mat-header-cell *matHeaderCellDef>Especie</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.especie}}
+          </td>
+        </ng-container>
+
+        <!-- RAZA -->
+        <ng-container matColumnDef="raza">
+          <th mat-header-cell *matHeaderCellDef>Raza</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.raza}}
+          </td>
+        </ng-container>
+
+        <!-- SEXO -->
+        <ng-container matColumnDef="sexo">
+          <th mat-header-cell *matHeaderCellDef>Sexo</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.sexo}}
+          </td>
+        </ng-container>
+
+        <!-- FECHA DE NACIMIENTO -->
+        <ng-container matColumnDef="fechaNacimiento">
+          <th mat-header-cell *matHeaderCellDef>Fecha de nacimiento</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.fechaNacimiento}}
+          </td>
+        </ng-container>
+
+        <!-- PROPIETARIO -->
+        <ng-container matColumnDef="propietarioId">
+          <th mat-header-cell *matHeaderCellDef>Propietario</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.propietario}}
+          </td>
+        </ng-container>
+
+        <!-- ACCIONES -->
+        <ng-container matColumnDef="acciones">
+
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+
+          <td mat-cell *matCellDef="let element">
+
+            <button
+              mat-icon-button
+              color="primary"
+              matTooltip="Editar mascota"
+              (click)="editar(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+
+            <button
+              mat-icon-button
+              color="warn"
+              matTooltip="Eliminar mascota"
+              (click)="eliminar(element)">
+              <mat-icon>delete</mat-icon>
+            </button>
+
+          </td>
+
+        </ng-container>
+
+        <!-- FILAS -->
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+
+        <!-- SIN DATOS -->
+        <tr *matNoDataRow>
+          <td colspan="8" class="sin-datos">
+            No se encontraron mascotas.
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINADOR -->
+    <mat-paginator
+      [length]="totalRegistros"
+      [pageIndex]="paginaActual"
+      [pageSize]="tamanioPagina"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="cambiarPagina($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+
+  </section>
+
+</div>

@@ -1,0 +1,163 @@
+<div class="contenedor">
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header class="encabezado-principal">
+
+    <div class="encabezado-info">
+      <h1>Gestión de usuarios</h1>
+      <p>Administración y seguimiento de usuarios registrados</p>
+    </div>
+
+  </header>
+
+  <!-- BUSCADOR -->
+  <section class="tarjeta-busqueda">
+
+    <div class="titulo-busqueda">
+      <mat-icon>search</mat-icon>
+      <strong>Buscar usuarios</strong>
+    </div>
+
+    <div class="campos-busqueda">
+
+      <mat-form-field appearance="outline" class="buscador">
+
+        <mat-label>Buscar usuario</mat-label>
+
+        <input
+          matInput
+          placeholder="Nombre de usuario, correo o rol"
+          (keyup)="buscar($event)">
+
+        <mat-icon matSuffix>person_search</mat-icon>
+
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        class="btn-nuevo-usuario"
+        (click)="nuevo()">
+
+        <mat-icon>add</mat-icon>
+        Nuevo usuario
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- REGISTRO DE USUARIOS -->
+  <section class="tarjeta-registro">
+
+    <div class="titulo-seccion">
+
+      <div class="numero-seccion">01</div>
+
+      <div>
+        <h2>Registro de usuarios</h2>
+        <p>Listado de usuarios registrados en el sistema</p>
+      </div>
+
+      <mat-icon class="icono-seccion">groups</mat-icon>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="tabla-contenedor">
+
+      <table mat-table [dataSource]="dataSource">
+
+        <!-- ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let element">
+            <span class="numero-id">{{element.id}}</span>
+          </td>
+        </ng-container>
+
+        <!-- NOMBRE DE USUARIO -->
+        <ng-container matColumnDef="nombreUsuario">
+          <th mat-header-cell *matHeaderCellDef>Nombre de usuario</th>
+          <td mat-cell *matCellDef="let element">
+            <div class="dato-usuario">
+              <mat-icon>person</mat-icon>
+              <strong>{{element.nombreUsuario}}</strong>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- CORREO -->
+        <ng-container matColumnDef="correo">
+          <th mat-header-cell *matHeaderCellDef>Correo electrónico</th>
+          <td mat-cell *matCellDef="let element">
+            {{element.correo}}
+          </td>
+        </ng-container>
+
+        <!-- ROL -->
+        <ng-container matColumnDef="rol">
+          <th mat-header-cell *matHeaderCellDef>Rol</th>
+          <td mat-cell *matCellDef="let element">
+            <span class="etiqueta-rol">{{element.rol}}</span>
+          </td>
+        </ng-container>
+
+        <!-- ACCIONES -->
+        <ng-container matColumnDef="acciones">
+
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+
+          <td mat-cell *matCellDef="let element">
+
+            <button
+              mat-icon-button
+              color="primary"
+              class="btn-editar"
+              matTooltip="Editar usuario"
+              (click)="editar(element)">
+              <mat-icon>edit</mat-icon>
+            </button>
+
+            <button
+              mat-icon-button
+              color="warn"
+              class="btn-eliminar"
+              matTooltip="Eliminar usuario"
+              (click)="eliminar(element)">
+              <mat-icon>delete</mat-icon>
+            </button>
+
+          </td>
+
+        </ng-container>
+
+        <!-- FILAS -->
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+
+        <!-- SIN DATOS -->
+        <tr *matNoDataRow>
+          <td colspan="5" class="sin-datos">
+            No se encontraron usuarios.
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINADOR -->
+    <mat-paginator
+      [length]="totalRegistros"
+      [pageIndex]="paginaActual"
+      [pageSize]="tamanioPagina"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="cambiarPagina($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+
+  </section>
+
+</div>

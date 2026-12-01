@@ -1,0 +1,100 @@
+<h2 mat-dialog-title>
+  Tratamientos de la consulta #{{ data.consultaId }}
+</h2>
+
+<mat-dialog-content>
+
+  <div class="consulta-info">
+
+    <p>
+      <strong>Mascota:</strong>
+      {{ data.mascotaNombre }}
+    </p>
+
+    <p>
+      <strong>Motivo:</strong>
+      {{ data.motivo }}
+    </p>
+
+  </div>
+
+  @if (cargando) {
+
+    <div class="loading">
+
+      <mat-spinner diameter="35"></mat-spinner>
+
+    </div>
+
+  } @else {
+
+    @if (tratamientos.length > 0) {
+
+      @for (tratamiento of tratamientos; track tratamiento.id) {
+
+        <mat-card class="tratamiento-item">
+
+          <mat-card-header>
+
+            <mat-card-title>
+              {{ tratamiento.descripcion }}
+            </mat-card-title>
+
+            <mat-card-subtitle>
+              Tratamiento #{{ tratamiento.id }}
+            </mat-card-subtitle>
+
+          </mat-card-header>
+
+          <mat-card-content>
+
+            <p>
+              <strong>Medicamento:</strong>
+              {{ tratamiento.medicamento }}
+            </p>
+
+            <p>
+              <strong>Dosis:</strong>
+              {{ tratamiento.dosis }}
+            </p>
+
+            <p>
+              <strong>Duración:</strong>
+              {{ tratamiento.duracionDias }} días
+            </p>
+
+            <p>
+              <strong>Costo:</strong>
+              {{ tratamiento.costo | number:'1.2-2' }} Bs.
+            </p>
+
+          </mat-card-content>
+
+        </mat-card>
+
+      }
+
+    } @else {
+
+      <p class="empty-state">
+        Esta consulta no tiene tratamientos registrados.
+      </p>
+
+    }
+
+  }
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button
+    mat-button
+    mat-dialog-close>
+
+    Cerrar
+
+  </button>
+
+</mat-dialog-actions>
+

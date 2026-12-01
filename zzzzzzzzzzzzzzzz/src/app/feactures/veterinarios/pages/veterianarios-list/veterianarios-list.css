@@ -1,0 +1,283 @@
+:host {
+  display: block;
+  min-height: 100%;
+  background: #edf3fc;
+  color: #102f53;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 22px 36px 40px;
+}
+
+/* ENCABEZADO CON IMAGEN */
+.encabezado-principal {
+  aspect-ratio: 5.33 / 1;
+  background-image: url('/encabezado.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 25px 35px;
+  border-radius: 13px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.encabezado-info h1 {
+  margin: 0 0 8px;
+  font-size: 38px;
+  font-weight: 700;
+  color: #073b70;
+}
+
+.encabezado-info p {
+  margin: 0;
+  font-size: 16px;
+  color: #075397;
+}
+
+/* TARJETA DE BÚSQUEDA */
+.tarjeta-busqueda {
+  background: #fff;
+  border: 1px solid #d0e0f3;
+  border-radius: 12px;
+  padding: 10px 16px 0;
+  margin-bottom: 18px;
+}
+
+.titulo-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #174a78;
+}
+
+.titulo-busqueda mat-icon {
+  color: #0785d5;
+}
+
+.campos-busqueda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.buscador {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: -8px;
+}
+
+/* BOTÓN NUEVO VETERINARIO */
+.btn-nuevo-veterinario {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #0785d5, #003b70);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(0, 59, 112, 0.18);
+  white-space: nowrap;
+  position: relative;
+  top: -8px;
+}
+
+.btn-nuevo-veterinario mat-icon {
+  margin-right: 6px;
+}
+
+/* TARJETA DE REGISTROS */
+.tarjeta-registro {
+  background: #fff;
+  border: 1px solid #d0e0f3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #0785d5, #003b70);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.numero-seccion {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* TABLA */
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  background: #fff;
+}
+
+th {
+  background: #e5f1fc;
+  color: #174a78;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+td {
+  color: #294866;
+  font-size: 13px;
+  padding: 12px 16px;
+}
+
+tr.mat-mdc-row:hover {
+  background: #f3f8fe;
+}
+
+.numero-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #e5f1fc;
+  color: #075397;
+  font-weight: 700;
+}
+
+/* DATOS DEL VETERINARIO */
+.dato-veterinario {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dato-veterinario mat-icon {
+  color: #0785d5;
+}
+
+.dato-veterinario span {
+  font-weight: 600;
+  color: #174a78;
+}
+
+/* BOTONES DE ACCIONES */
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-editar {
+  color: #0785d5;
+}
+
+.btn-eliminar {
+  color: #d94343;
+}
+
+/* SIN DATOS */
+.sin-datos {
+  padding: 35px 15px;
+  text-align: center;
+  color: #7890a8;
+}
+
+.sin-datos mat-icon {
+  display: block;
+  margin: 0 auto 8px;
+  font-size: 35px;
+  width: 35px;
+  height: 35px;
+}
+
+/* PAGINADOR */
+mat-paginator {
+  border-top: 1px solid #e1ebf5;
+  background: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .contenedor {
+    padding: 18px;
+  }
+
+  .encabezado-info h1 {
+    font-size: 30px;
+  }
+
+  .tabla-contenedor table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contenedor {
+    padding: 12px;
+  }
+
+  .encabezado-principal {
+    aspect-ratio: 3 / 1;
+    padding: 18px;
+  }
+
+  .encabezado-info h1 {
+    font-size: 23px;
+  }
+
+  .encabezado-info p {
+    font-size: 13px;
+  }
+
+  .campos-busqueda {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .buscador {
+    max-width: 100%;
+  }
+
+  .btn-nuevo-veterinario {
+    width: 100%;
+    top: 0;
+    margin-bottom: 12px;
+  }
+
+  /* COLORES DE LOS BOTONES */
+table td button.btn-editar {
+  color: #0877c9 !important;
+}
+
+table td button.btn-eliminar {
+  color: #e04444 !important;
+}
+
+}

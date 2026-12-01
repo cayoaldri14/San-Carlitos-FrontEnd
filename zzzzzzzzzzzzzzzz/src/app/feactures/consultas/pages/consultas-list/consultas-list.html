@@ -1,0 +1,246 @@
+
+<div class="page-container">
+
+  <!-- BARRA SUPERIOR SAN CARLITOS -->
+  <header class="brand-bar">
+    <div class="brand-left">
+      <div class="brand-logo">
+        <mat-icon>pets</mat-icon>
+      </div>
+
+      <div class="brand-name">
+        <h2>SanCarlitos</h2>
+        <span>Sistema Veterinario</span>
+      </div>
+
+      <div class="brand-divider"></div>
+
+      <div class="brand-medical-icon">
+        <mat-icon>medical_services</mat-icon>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ENCABEZADO -->
+  <header class="page-header">
+    <div class="header-info">
+      <div class="header-icon">
+        <mat-icon>medical_services</mat-icon>
+      </div>
+
+      <div>
+        <h1>Gestión de Consultas</h1>
+        <p>Administración y seguimiento de atenciones veterinarias</p>
+      </div>
+    </div>
+
+    <button
+      mat-flat-button
+      color="primary"
+      class="new-button"
+      (click)="irNuevaConsulta()">
+      <mat-icon>add</mat-icon>
+      Nueva consulta
+    </button>
+  </header>
+  
+  <!-- BUSCADOR -->
+  <section class="search-panel">
+
+    <div class="search-heading">
+      <div>
+        <mat-icon>search</mat-icon>
+        <span>Buscar consultas</span>
+      </div>
+      <span class="search-description">
+        Busca por nombre de mascota o veterinario
+      </span>
+    </div>
+
+    <div class="buscador">
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Buscar consulta</mat-label>
+
+        <input
+          matInput
+          placeholder="Nombre de mascota o veterinario"
+          [(ngModel)]="filtro"
+          (keyup)="buscar($event)">
+
+        <mat-icon matSuffix>search</mat-icon>
+
+      </mat-form-field>
+
+    </div>
+
+  </section>
+
+
+  <!-- TABLA DE CONSULTAS -->
+  <section class="table-panel">
+
+    <div class="table-heading">
+      <div>
+        <span class="section-number">01</span>
+        <div>
+          <h2>Registro de consultas</h2>
+          <p>Listado de atenciones veterinarias registradas</p>
+        </div>
+      </div>
+
+      <div class="table-icon">
+        <mat-icon>table_view</mat-icon>
+      </div>
+    </div>
+
+    <div class="table-container">
+
+      <table mat-table [dataSource]="dataSource">
+
+        <!-- ID -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>ID</th>
+          <td mat-cell *matCellDef="let consulta">
+            <span class="id-badge">{{ consulta.id }}</span>
+          </td>
+        </ng-container>
+
+        <!-- MASCOTA -->
+        <ng-container matColumnDef="mascotaNombre">
+          <th mat-header-cell *matHeaderCellDef>Mascota</th>
+          <td mat-cell *matCellDef="let consulta">
+            <div class="patient-cell">
+              <mat-icon>pets</mat-icon>
+              {{ consulta.mascotaNombre }}
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- VETERINARIO -->
+        <ng-container matColumnDef="veterinarioNombre">
+          <th mat-header-cell *matHeaderCellDef>Veterinario</th>
+          <td mat-cell *matCellDef="let consulta">
+            {{ consulta.veterinarioNombre }}
+          </td>
+        </ng-container>
+
+        <!-- FECHA -->
+        <ng-container matColumnDef="fechaConsulta">
+          <th mat-header-cell *matHeaderCellDef>Fecha</th>
+          <td mat-cell *matCellDef="let consulta">
+            <div class="date-cell">
+              <mat-icon>calendar_today</mat-icon>
+              {{ consulta.fechaConsulta | date:'dd/MM/yyyy HH:mm' }}
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- MOTIVO -->
+        <ng-container matColumnDef="motivo">
+          <th mat-header-cell *matHeaderCellDef>Motivo</th>
+          <td mat-cell *matCellDef="let consulta">
+            {{ consulta.motivo }}
+          </td>
+        </ng-container>
+
+        <!-- DIAGNÓSTICO -->
+        <ng-container matColumnDef="diagnostico">
+          <th mat-header-cell *matHeaderCellDef>Diagnóstico</th>
+          <td mat-cell *matCellDef="let consulta">
+            <span class="diagnosis-badge">
+              {{ consulta.diagnostico }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- COSTO -->
+        <ng-container matColumnDef="costo">
+          <th mat-header-cell *matHeaderCellDef>Costo</th>
+          <td mat-cell *matCellDef="let consulta">
+            <strong class="cost-value">
+              {{ consulta.costo | currency:'BOB':'symbol':'1.2-2' }}
+            </strong>
+          </td>
+        </ng-container>
+
+        <!-- ACCIONES -->
+        <ng-container matColumnDef="acciones">
+
+          <th mat-header-cell *matHeaderCellDef>Acciones</th>
+
+          <td mat-cell *matCellDef="let consulta">
+
+            <!-- VER TRATAMIENTOS -->
+            <button
+              mat-icon-button
+              color="primary"
+              class="detail-button"
+              (click)="verTratamientos(consulta)"
+              aria-label="Ver tratamientos">
+              <mat-icon>medical_services</mat-icon>
+            </button>
+
+            <!-- ELIMINAR -->
+            <button
+              mat-icon-button
+              color="warn"
+              class="delete-button"
+              (click)="eliminar(consulta)"
+              aria-label="Eliminar consulta">
+              <mat-icon>delete</mat-icon>
+            </button>
+
+          </td>
+
+        </ng-container>
+
+
+
+        <!-- FILAS -->
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+
+        <tr
+          mat-row
+          *matRowDef="let row; columns: columnas">
+        </tr>
+
+        <!-- SIN RESULTADOS -->
+        <tr *matNoDataRow>
+          <td colspan="8" class="empty-message">
+            <mat-icon>search_off</mat-icon>
+            No se encontraron consultas.
+          </td>
+        </tr>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINACIÓN -->
+    <mat-paginator
+      [length]="totalRegistros"
+      [pageIndex]="paginaActual"
+      [pageSize]="tamanioPagina"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="cambiarPagina($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="brand-footer">
+    <div class="footer-paw">
+      <mat-icon>pets</mat-icon>
+    </div>
+
+    <div class="footer-message">
+      Cuidamos a quienes más amas
+      <mat-icon>favorite_border</mat-icon>
+    </div>
+  </footer>
+
+</div>

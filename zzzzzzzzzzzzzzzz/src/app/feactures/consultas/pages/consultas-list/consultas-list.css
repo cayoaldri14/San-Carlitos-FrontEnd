@@ -1,0 +1,635 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+:host {
+  display: block;
+  min-height: 100%;
+  background: #edf3fc;
+  color: #102f53;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page-container {
+  position: relative;
+  max-width: 1500px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px 36px 30px;
+  background: #edf3fc;
+}
+
+/* =========================================
+   BARRA SUPERIOR SAN CARLITOS
+========================================= */
+
+.brand-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+  background: white;
+  border: 1px solid #d3e1f3;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(9, 47, 85, .06);
+}
+
+.brand-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: linear-gradient(145deg, #0876c9, #00345f);
+  border-radius: 10px;
+}
+
+.brand-logo mat-icon {
+  font-size: 27px;
+  width: 27px;
+  height: 27px;
+}
+
+.brand-name h2 {
+  margin: 0;
+  color: #092e55;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.brand-name span {
+  display: block;
+  margin-top: 3px;
+  color: #7188a5;
+  font-size: 10px;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 35px;
+  background: #dce7f4;
+  margin: 0 5px;
+}
+
+.brand-medical-icon {
+  display: flex;
+  align-items: center;
+  color: #0873c5;
+}
+
+.brand-user {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #31577e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
+   ENCABEZADO PRINCIPAL
+========================================= */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.header-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #0876c9, #00345f);
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 48, 91, .22);
+}
+
+.header-info h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  color: #092e55;
+}
+
+.header-info p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #647e9e;
+}
+
+/* BOTÓN NUEVA CONSULTA */
+
+.new-button {
+  min-height: 40px;
+  padding: 0 17px !important;
+  border-radius: 9px !important;
+  background: linear-gradient(110deg, #0875c5, #06345e) !important;
+  color: white !important;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 9px rgba(4, 49, 88, .18) !important;
+}
+
+.new-button:hover {
+  background: #062c50 !important;
+}
+
+.new-button mat-icon {
+  margin-right: 5px;
+}
+
+/* =========================================
+   PANEL DE BÚSQUEDA
+========================================= */
+
+.search-panel {
+  margin-bottom: 20px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #d3e1f3;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(9, 47, 85, .06);
+}
+
+.search-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+}
+
+.search-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #092e55;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.search-heading mat-icon {
+  color: #0875c5;
+}
+
+.search-description {
+  color: #7890aa;
+  font-size: 11px;
+}
+
+.buscador {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.buscador mat-form-field {
+  width: 100%;
+}
+
+.buscador button {
+  min-height: 45px;
+  padding: 0 22px;
+  margin-bottom: 22px;
+  border-radius: 8px !important;
+  background: linear-gradient(110deg, #087bcf, #07518a) !important;
+  color: white !important;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(7, 81, 138, .15);
+}
+
+.buscador button:hover {
+  background: #06345e !important;
+}
+
+/* CAMPOS ANGULAR MATERIAL */
+
+::ng-deep .mat-mdc-form-field {
+  --mdc-outlined-text-field-outline-color: #a9c4e9;
+  --mdc-outlined-text-field-hover-outline-color: #0874c5;
+  --mdc-outlined-text-field-focus-outline-color: #0874c5;
+  --mdc-outlined-text-field-label-text-color: #31577e;
+  --mdc-outlined-text-field-focus-label-text-color: #075da5;
+  --mdc-outlined-text-field-input-text-color: #12365c;
+}
+
+::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  font-size: 11px;
+}
+
+::ng-deep .mat-mdc-form-field-infix {
+  min-height: 40px;
+}
+
+::ng-deep .mat-mdc-input-element {
+  font-size: 12px !important;
+}
+
+::ng-deep .mat-mdc-form-field-icon-prefix {
+  color: #07518a;
+  padding-right: 9px;
+}
+
+/* =========================================
+   PANEL DE REGISTRO DE CONSULTAS
+========================================= */
+
+.table-panel {
+  margin-bottom: 20px;
+  background: white;
+  border: 1px solid #d3e1f3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(9, 47, 85, .08);
+}
+
+/* ENCABEZADO DE LA TABLA */
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 72px;
+  padding: 14px 17px;
+  background: linear-gradient(110deg, #062e55, #07518a);
+  color: white;
+}
+
+.table-heading > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-number {
+  width: 29px;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #18a0f4, #0870c5);
+  border-radius: 8px;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.table-heading h2 {
+  margin: 0;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.table-heading p {
+  margin: 4px 0 0;
+  color: #d6eaff;
+  font-size: 10px;
+}
+
+.table-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  background: rgba(255,255,255,.15);
+  border-radius: 8px;
+  color: white;
+}
+
+/* CONTENEDOR DE TABLA */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* TABLA ANGULAR MATERIAL */
+
+table {
+  width: 100%;
+  background: white;
+  border-collapse: collapse;
+}
+
+/* ENCABEZADOS */
+
+::ng-deep .mat-mdc-header-row {
+  height: 52px;
+  background: #e5f0ff !important;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  padding: 12px 14px;
+  background: #e5f0ff !important;
+  color: #07518a !important;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  border-bottom: 1px solid #cbdcf0 !important;
+}
+
+/* FILAS */
+
+::ng-deep .mat-mdc-row {
+  min-height: 58px;
+  background: white;
+  transition: background .2s ease;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  background: #edf5ff;
+}
+
+::ng-deep .mat-mdc-cell {
+  padding: 12px 14px;
+  color: #31577e;
+  font-size: 12px;
+  border-bottom: 1px solid #e0eaf6;
+}
+
+::ng-deep .mat-mdc-row:last-child .mat-mdc-cell {
+  border-bottom: none;
+}
+
+/* ID */
+
+.id-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 29px;
+  padding: 5px 8px;
+  background: #e0efff;
+  border-radius: 6px;
+  color: #07518a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* MASCOTA */
+
+.patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #17436e;
+  font-weight: 700;
+}
+
+.patient-cell mat-icon {
+  color: #0875c5;
+  font-size: 19px;
+}
+
+/* FECHA */
+
+.date-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.date-cell mat-icon {
+  color: #0875c5;
+  font-size: 18px;
+}
+
+/* DIAGNÓSTICO */
+
+.diagnosis-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  background: #e5f0ff;
+  border-radius: 6px;
+  color: #07518a;
+  font-size: 11px;
+}
+
+/* COSTO */
+
+.cost-value {
+  color: #07518a;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ACCIONES */
+
+.detail-button {
+  color: #07518a !important;
+}
+
+.detail-button:hover {
+  background: #e0efff !important;
+}
+
+/* SIN RESULTADOS */
+
+.empty-message {
+  padding: 25px !important;
+  text-align: center;
+  color: #7890aa !important;
+  font-size: 13px;
+}
+
+.empty-message mat-icon {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 7px;
+  color: #0875c5;
+}
+
+/* =========================================
+   PAGINACIÓN
+========================================= */
+
+mat-paginator {
+  background: white;
+  color: #31577e;
+  border-top: 1px solid #e0eaf6;
+}
+
+::ng-deep .mat-mdc-paginator-container {
+  min-height: 60px;
+  padding: 0 16px;
+}
+
+::ng-deep .mat-mdc-paginator {
+  font-size: 12px;
+}
+
+::ng-deep .mat-mdc-paginator-icon {
+  fill: #07518a;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.brand-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 15px;
+  border-top: 1px solid #d5e2f1;
+  color: #527294;
+  font-size: 11px;
+}
+
+.footer-paw {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #dcecff;
+  border-radius: 8px;
+  color: #07518a;
+}
+
+.footer-message {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.footer-message mat-icon {
+  color: #e36b83;
+  font-size: 17px;
+}
+
+/* =========================================
+   RESPONSIVE TABLETS
+========================================= */
+
+@media (max-width: 950px) {
+
+  .page-container {
+    padding: 20px 18px 30px;
+  }
+
+  .buscador {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .buscador button {
+    margin-bottom: 22px;
+  }
+
+  .table-container table {
+    min-width: 950px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+  .page-container {
+    padding: 14px 10px 25px;
+  }
+
+  .brand-bar {
+    padding: 10px;
+  }
+
+  .brand-name h2 {
+    font-size: 14px;
+  }
+
+  .brand-user {
+    font-size: 10px;
+  }
+
+  .brand-divider,
+  .brand-medical-icon {
+    display: none;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-info h1 {
+    font-size: 19px;
+  }
+
+  .header-info p {
+    font-size: 11px;
+  }
+
+  .new-button {
+    width: 100%;
+  }
+
+  .search-panel {
+    padding: 12px;
+  }
+
+  .search-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .buscador {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .buscador button {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .table-heading {
+    padding: 12px;
+  }
+
+  .table-heading h2 {
+    font-size: 13px;
+  }
+
+  .table-container table {
+    min-width: 950px;
+  }
+
+  .brand-footer {
+    padding: 12px 5px;
+  }
+}

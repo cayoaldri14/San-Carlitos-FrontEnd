@@ -1,0 +1,204 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<div class="layout">
+
+  <!-- MENÚ LATERAL -->
+  <aside class="sidebar" [class.cerrado]="!menuAbierto">
+
+    <!-- LOGOTIPO -->
+    <div class="logo">
+
+      <div class="logo-icon">
+        <span>V</span>
+      </div>
+
+      <div class="logo-text">
+        <h2>VeterinariaAPI</h2>
+        <small>Sistema de gestión</small>
+      </div>
+
+    </div>
+
+    <div class="separador"></div>
+
+    <!-- INFORMACIÓN DEL USUARIO -->
+    <div class="usuario">
+
+      <div class="avatar">
+        <i class="material-icons">account_circle</i>
+      </div>
+
+      <div class="usuario-info">
+
+        <strong>
+          {{ authService.usuario()?.nombreUsuario }}
+        </strong>
+
+        <small>
+          {{ authService.obtenerRol() }}
+        </small>
+
+      </div>
+
+    </div>
+
+    <div class="separador"></div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="menu">
+
+      <!-- OPCIONES ADMINISTRADOR -->
+      <ng-container *ngIf="esAdministrador">
+
+        <span class="menu-titulo">GENERAL</span>
+
+        <a routerLink="/inicio"
+           routerLinkActive="activo">
+
+          <i class="material-icons">dashboard</i>
+          <span>Inicio</span>
+
+        </a>
+
+      </ng-container>
+
+      <!-- OPCIONES COMPARTIDAS -->
+      <span class="menu-titulo">GESTIÓN VETERINARIA</span>
+
+      <a routerLink="/mascotas"
+         routerLinkActive="activo">
+
+        <i class="material-icons">pets</i>
+        <span>Mascotas</span>
+
+      </a>
+
+      <a routerLink="/propietarios"
+         routerLinkActive="activo">
+
+        <i class="material-icons">people</i>
+        <span>Propietarios</span>
+
+      </a>
+
+      <!-- OPCIONES EXCLUSIVAS DEL ADMINISTRADOR -->
+      <ng-container *ngIf="esAdministrador">
+
+        <span class="menu-titulo">GESTIÓN ADMINISTRATIVA</span>
+
+        <a routerLink="/veterinarios"
+           routerLinkActive="activo">
+
+          <i class="material-icons">medical_services</i>
+          <span>Veterinarios</span>
+
+        </a>
+
+        <a routerLink="/consultas"
+           routerLinkActive="activo">
+
+          <i class="material-icons">event_note</i>
+          <span>Consultas</span>
+
+        </a>
+
+        <span class="menu-titulo">ADMINISTRACIÓN</span>
+
+        <a routerLink="/usuarios"
+           routerLinkActive="activo">
+
+          <i class="material-icons">manage_accounts</i>
+          <span>Usuarios</span>
+
+        </a>
+
+        <a routerLink="/administracion"
+           routerLinkActive="activo">
+
+          <i class="material-icons">settings</i>
+          <span>Administración</span>
+
+        </a>
+
+      </ng-container>
+
+    </nav>
+
+    <!-- CERRAR SESIÓN -->
+    <div class="sidebar-footer">
+
+      <button type="button" (click)="cerrarSesion()">
+
+        <i class="material-icons">logout</i>
+
+        <span>Cerrar sesión</span>
+
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <section class="contenido-principal">
+
+    <!-- BARRA SUPERIOR -->
+    <header class="topbar">
+
+      <button
+        type="button"
+        class="btn-menu"
+        (click)="alternarMenu()">
+
+        <i class="material-icons">menu</i>
+
+      </button>
+
+      <div class="titulo">
+        Sistema de gestión veterinaria
+      </div>
+
+      <div class="topbar-derecha">
+
+        <div class="usuario-topbar">
+
+          <i class="material-icons">account_circle</i>
+
+          <div>
+
+            <strong>
+              {{ authService.usuario()?.nombreUsuario }}
+            </strong>
+
+            <small>
+              {{ authService.obtenerRol() }}
+            </small>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-salir"
+          title="Cerrar sesión"
+          (click)="cerrarSesion()">
+
+          <i class="material-icons">logout</i>
+
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- CONTENIDO DE LOS MÓDULOS -->
+    <main class="contenido">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+  </section>
+
+</div>

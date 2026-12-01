@@ -1,0 +1,157 @@
+
+:host {
+  display: block;
+  color: #26374a;
+}
+
+/* Información de la consulta */
+.consulta-info {
+  background: #edf3fa;
+  border-left: 4px solid #142d4e;
+  padding: 18px 20px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+
+.consulta-info p {
+  margin: 8px 0;
+  color: #42566f;
+  font-size: 14px;
+}
+
+.consulta-info strong {
+  color: #142d4e;
+  font-weight: 700;
+}
+
+/* Separador */
+mat-divider {
+  margin: 18px 0;
+  border-color: #e1e8f0;
+}
+
+/* Lista de tratamientos */
+.tratamientos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Tarjeta individual */
+.tratamiento-item {
+  background: #ffffff;
+  border: 1px solid #dce5ef;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(20, 45, 78, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+
+.tratamiento-item:hover {
+  box-shadow: 0 5px 15px rgba(20, 45, 78, 0.12);
+}
+
+/* Encabezado de tarjeta */
+.tratamiento-item mat-card-header {
+  background: #f3f6fa;
+  padding: 16px;
+  border-bottom: 1px solid #e1e8f0;
+}
+
+.tratamiento-item mat-card-title {
+  color: #142d4e;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tratamiento-item mat-card-subtitle {
+  color: #647b96;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* Contenido */
+.tratamiento-item mat-card-content {
+  padding: 16px;
+}
+
+.tratamiento-item mat-card-content p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  margin: 0;
+  border-bottom: 1px solid #edf1f5;
+  color: #42566f;
+  font-size: 14px;
+}
+
+.tratamiento-item mat-card-content p:last-child {
+  border-bottom: none;
+}
+
+.tratamiento-item strong {
+  color: #142d4e;
+  font-weight: 700;
+}
+
+/* Cargando */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 40px;
+  gap: 14px;
+  color: #42566f;
+}
+
+/* Estados vacíos y errores */
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 35px 20px;
+  gap: 12px;
+  color: #647b96;
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  color: #1e4d7b;
+  font-size: 38px;
+  width: 38px;
+  height: 38px;
+}
+
+/* Botones del diálogo */
+mat-dialog-actions {
+  padding: 16px 24px;
+  border-top: 1px solid #e1e8f0;
+}
+
+mat-dialog-actions button {
+  background: #142d4e;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 24px;
+}
+
+mat-dialog-actions button:hover {
+  background: #1e4d7b;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .consulta-info {
+    padding: 14px;
+  }
+
+  .tratamiento-item mat-card-content p {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

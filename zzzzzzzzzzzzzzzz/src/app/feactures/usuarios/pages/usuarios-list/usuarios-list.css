@@ -1,0 +1,351 @@
+:host {
+  display: block;
+  min-height: 100%;
+  background: #edf3fc;
+  color: #102f53;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 22px 36px 40px;
+}
+
+/* ENCABEZADO CON IMAGEN */
+.encabezado-principal {
+  display: flex;
+  align-items: center;
+  min-height: unset;
+  aspect-ratio: 5.33 / 1;
+  padding: 25px 35px;
+  margin-bottom: 20px;
+
+  background-image: url('/encabezado.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.encabezado-info {
+  max-width: 550px;
+}
+
+.encabezado-info h1 {
+  margin: 0 0 8px;
+  font-size: 38px;
+  font-weight: 800;
+  color: #073b70;
+}
+
+.encabezado-info p {
+  margin: 0;
+  color: #075397;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* TARJETA DE BÚSQUEDA */
+.tarjeta-busqueda {
+  background: white;
+  border: 1px solid #d0e0f3;
+  border-radius: 12px;
+  padding: 10px 16px 0;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(24, 65, 110, 0.06);
+}
+
+.titulo-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 3px;
+  color: #073b70;
+  font-size: 13px;
+}
+
+.titulo-busqueda mat-icon {
+  color: #0785d5;
+  font-size: 20px;
+}
+
+.campos-busqueda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.buscador {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: -8px;
+}
+
+.buscador ::ng-deep .mat-mdc-text-field-wrapper {
+  background: white;
+  border-radius: 5px;
+}
+
+.buscador ::ng-deep .mat-mdc-form-field-icon-suffix {
+  color: #075397;
+}
+
+/* BOTÓN NUEVO USUARIO */
+.btn-nuevo-usuario {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #0785d5, #003b70);
+  color: white !important;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 3px 8px rgba(0, 65, 120, 0.16);
+  white-space: nowrap;
+
+  position: relative;
+  top: -8px;
+}
+
+.btn-nuevo-usuario mat-icon {
+  font-size: 21px;
+  vertical-align: middle;
+}
+
+/* TARJETA DE REGISTRO */
+.tarjeta-registro {
+  background: white;
+  border: 1px solid #d0e0f3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(24, 65, 110, 0.07);
+}
+
+/* ENCABEZADO AZUL DE LA TABLA */
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 15px;
+  min-height: 65px;
+  background: linear-gradient(100deg, #063b68, #07558e);
+  color: white;
+}
+
+.numero-seccion {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: #0785d5;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.titulo-seccion h2 {
+  margin: 0 0 4px;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.titulo-seccion p {
+  margin: 0;
+  color: #d8eaff;
+  font-size: 10px;
+}
+
+.icono-seccion {
+  margin-left: auto;
+  color: white;
+  font-size: 23px;
+}
+
+/* CONTENEDOR DE TABLA */
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  background: white;
+  border-collapse: collapse;
+}
+
+/* ENCABEZADOS */
+table th {
+  background: #e5effd;
+  color: #073b70;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 13px 14px;
+  white-space: nowrap;
+  border-bottom: 1px solid #cbdcf0;
+}
+
+/* CELDAS */
+table td {
+  color: #294867;
+  font-size: 11px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #dce7f3;
+  white-space: nowrap;
+}
+
+table tr.mat-mdc-row {
+  background: white;
+  transition: background 0.2s ease;
+}
+
+table tr.mat-mdc-row:hover {
+  background: #f1f7ff;
+}
+
+table tr.mat-mdc-row:last-child td {
+  border-bottom: 1px solid #dce7f3;
+}
+
+/* IDENTIFICADOR */
+.numero-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 27px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #e1efff;
+  color: #075397;
+  font-weight: 700;
+}
+
+/* NOMBRE DE USUARIO */
+.dato-usuario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #073b70;
+}
+
+.dato-usuario mat-icon {
+  color: #0785d5;
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+}
+
+.dato-usuario strong {
+  font-weight: 700;
+}
+
+/* ETIQUETA DE ROL */
+.etiqueta-rol {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #e1efff;
+  color: #075397;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ACCIONES */
+table td button {
+  width: 34px;
+  height: 34px;
+  margin-right: 4px;
+}
+
+:host ::ng-deep .btn-editar {
+  color: #0877c9 !important;
+}
+
+:host ::ng-deep .btn-eliminar {
+  color: #e04444 !important;
+}
+
+:host ::ng-deep .btn-editar mat-icon {
+  color: #0877c9 !important;
+}
+
+:host ::ng-deep .btn-eliminar mat-icon {
+  color: #e04444 !important;
+}
+
+/* SIN REGISTROS */
+.sin-datos {
+  padding: 25px !important;
+  text-align: center;
+  color: #71869e;
+  font-size: 13px;
+}
+
+/* PAGINADOR */
+mat-paginator {
+  background: white;
+  color: #294867;
+  border-top: 1px solid #dce7f3;
+  font-size: 11px;
+}
+
+mat-paginator ::ng-deep .mat-mdc-paginator-container {
+  min-height: 51px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .contenedor {
+    padding: 20px;
+  }
+
+  .tabla-contenedor {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 650px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contenedor {
+    padding: 14px;
+  }
+
+  .encabezado-principal {
+    flex-wrap: wrap;
+  }
+
+  .encabezado-info h1 {
+    font-size: 20px;
+  }
+
+  .buscador {
+    max-width: 100%;
+  }
+
+  .tarjeta-busqueda {
+    padding: 14px 12px 4px;
+  }
+
+  .campos-busqueda {
+    flex-wrap: wrap;
+  }
+
+  .btn-nuevo-usuario {
+    width: 100%;
+  }
+}

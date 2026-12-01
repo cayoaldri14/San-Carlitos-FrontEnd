@@ -1,0 +1,152 @@
+
+<div class="login-container">
+
+  <div class="login-card">
+
+    <!-- LADO IZQUIERDO: MASCOTAS -->
+    <div class="login-image">
+
+      <img
+        src="/mascotas-login.png"
+        alt="Perro y gato de San Carlitos"
+      >
+
+      <div class="image-overlay">
+        <div class="paw-icon">🐾</div>
+
+        <h2>Cuidamos a quienes<br>más amas</h2>
+
+        <p>El bienestar de tus mascotas es nuestra prioridad.</p>
+      </div>
+
+    </div>
+
+    <!-- LADO DERECHO: FORMULARIO -->
+    <div class="login-content">
+
+      
+<div class="login-header">
+
+  <div class="brand-logo">
+    <img
+      src="/logo-san-carlitos.png"
+      alt="Símbolo veterinario San Carlitos"
+    >
+  </div>
+
+  <h1>San Carlitos</h1>
+
+  <div class="brand-subtitle">
+    <span></span>
+    <p>Sistema Veterinario</p>
+    <span></span>
+  </div>
+
+  <p class="welcome">
+    Iniciar sesión en el sistema
+  </p>
+
+</div>
+
+
+      <form
+        [formGroup]="formulario"
+        (ngSubmit)="iniciarSesion()"
+      >
+
+        <!-- USUARIO -->
+        <div class="form-group">
+
+          <label for="nombreUsuario">
+            <img
+              src="/usuario.png"
+              alt="Usuario"
+              class="field-icon"
+            >
+            Nombre de usuario
+          </label>
+
+          <input
+            id="nombreUsuario"
+            type="text"
+            formControlName="nombreUsuario"
+            placeholder="Ingrese su usuario"
+            autocomplete="username"
+          >
+
+          @if (
+            formulario.controls.nombreUsuario.touched &&
+            formulario.controls.nombreUsuario.invalid
+          ) {
+            <small class="error">
+              El nombre de usuario es obligatorio.
+            </small>
+          }
+
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="form-group">
+
+          <label for="password">
+            <img
+              src="/candado.png"
+              alt="Contraseña"
+              class="field-icon"
+            >
+            Contraseña
+          </label>
+
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="Ingrese su contraseña"
+            autocomplete="current-password"
+          >
+
+          @if (
+            formulario.controls.password.touched &&
+            formulario.controls.password.invalid
+          ) {
+            <small class="error">
+              La contraseña es obligatoria.
+            </small>
+          }
+
+        </div>
+
+        <!-- MENSAJE DE ERROR -->
+        @if (mensajeError) {
+          <div class="alert-error">
+            {{ mensajeError }}
+          </div>
+        }
+
+        <!-- BOTÓN -->
+        <button
+          type="submit"
+          [disabled]="cargando"
+        >
+
+          @if (cargando) {
+            Iniciando sesión...
+          } @else {
+            <span>➜</span>
+            Iniciar sesión
+          }
+
+        </button>
+
+      </form>
+
+      <div class="login-footer">
+        <span>🐾</span>
+        <p>Bienvenido a San Carlitos</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

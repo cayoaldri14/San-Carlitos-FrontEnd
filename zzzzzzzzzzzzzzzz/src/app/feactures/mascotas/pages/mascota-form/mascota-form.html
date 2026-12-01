@@ -1,0 +1,84 @@
+<h2 mat-dialog-title>{{ titulo }}</h2>
+
+<mat-dialog-content>
+
+  <form [formGroup]="formulario">
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="nombre">
+
+      @if (formulario.get('nombre')?.hasError('required') &&
+           formulario.get('nombre')?.touched) {
+        <mat-error>El nombre es obligatorio</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Especie</mat-label>
+      <mat-select formControlName="especie">
+        <mat-option value="Perro">Perro</mat-option>
+        <mat-option value="Gato">Gato</mat-option>
+        <mat-option value="Ave">Ave</mat-option>
+        <mat-option value="Otro">Otro</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Raza</mat-label>
+      <input matInput formControlName="raza">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Sexo</mat-label>
+      <mat-select formControlName="sexo">
+        <mat-option value="Macho">Macho</mat-option>
+        <mat-option value="Hembra">Hembra</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Fecha de nacimiento</mat-label>
+      <input matInput type="date" formControlName="fechaNacimiento">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+
+  <mat-label>Seleccionar propietario</mat-label>
+
+  <mat-select formControlName="propietarioId">
+
+    @for (propietario of propietarios; track propietario.id) {
+
+      <mat-option [value]="propietario.id">
+
+        {{ propietario.nombre }}
+
+      </mat-option>
+
+    }
+
+  </mat-select>
+
+  <mat-error>
+    Debe seleccionar un propietario.
+  </mat-error>
+
+</mat-form-field>
+
+
+  </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button mat-button (click)="cancelar()">
+    Cancelar
+  </button>
+
+  <button mat-flat-button color="primary" (click)="guardar()">
+    Guardar
+  </button>
+
+</mat-dialog-actions>

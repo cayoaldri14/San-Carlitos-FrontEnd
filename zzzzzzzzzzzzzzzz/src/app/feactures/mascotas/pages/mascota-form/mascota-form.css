@@ -1,0 +1,151 @@
+:host {
+  display: block;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #102f53;
+}
+
+/* ENCABEZADO AZUL */
+h2[mat-dialog-title] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(110deg, #063b68, #0877c9);
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+  padding: 22px 26px;
+  margin: 0;
+  border-bottom: 4px solid #0785d5;
+}
+
+.dialog-header mat-icon {
+  color: white;
+  font-size: 25px;
+}
+
+/* CONTENIDO */
+mat-dialog-content {
+  min-width: 460px;
+  padding: 28px 26px 14px !important;
+  max-height: 70vh;
+}
+
+/* FORMULARIO */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* CAMPOS */
+.w-100 {
+  width: 100%;
+}
+
+mat-form-field {
+  font-size: 14px;
+}
+
+mat-form-field ::ng-deep .mat-mdc-text-field-wrapper {
+  background: #ffffff;
+  border-radius: 9px;
+}
+
+mat-form-field ::ng-deep .mdc-notched-outline__leading,
+mat-form-field ::ng-deep .mdc-notched-outline__notch,
+mat-form-field ::ng-deep .mdc-notched-outline__trailing {
+  border-color: #9aabc3;
+  border-width: 1.5px;
+}
+
+/* ETIQUETAS */
+mat-form-field ::ng-deep .mat-mdc-floating-label {
+  color: #174a7c;
+  font-weight: 600;
+}
+
+/* TEXTO */
+mat-form-field ::ng-deep input,
+mat-form-field ::ng-deep .mat-mdc-select-value {
+  color: #102f53;
+  font-size: 14px;
+}
+
+mat-form-field ::ng-deep input::placeholder {
+  color: #8494aa;
+}
+
+/* ICONOS */
+mat-form-field ::ng-deep .mat-mdc-form-field-icon-prefix {
+  color: #31577e;
+  padding-right: 12px;
+}
+
+/* ENFOQUE */
+mat-form-field.mat-focused ::ng-deep .mdc-notched-outline__leading,
+mat-form-field.mat-focused ::ng-deep .mdc-notched-outline__notch,
+mat-form-field.mat-focused ::ng-deep .mdc-notched-outline__trailing {
+  border-color: #0877c9 !important;
+  border-width: 2px !important;
+}
+
+/* VALIDACIONES */
+mat-error {
+  color: #df3030;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* BOTONES */
+mat-dialog-actions {
+  border-top: 1px solid #dce7f3;
+  padding: 18px 26px 22px !important;
+  gap: 12px;
+}
+
+/* CANCELAR */
+mat-dialog-actions button[mat-button] {
+  color: #0877c9;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 9px;
+  min-width: 100px;
+}
+
+/* GUARDAR */
+mat-dialog-actions button[mat-flat-button] {
+  min-width: 125px;
+  min-height: 44px;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #0785d5, #075397);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 75, 145, 0.18);
+}
+
+mat-dialog-actions button[mat-flat-button]:hover {
+  background: #06477f;
+}
+
+mat-dialog-actions button mat-icon {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 500px) {
+  h2[mat-dialog-title] {
+    padding: 18px;
+    font-size: 20px;
+  }
+
+  mat-dialog-content {
+    min-width: auto;
+    padding: 20px 16px 10px !important;
+  }
+
+  mat-dialog-actions {
+    padding: 14px 16px 18px !important;
+  }
+}
