@@ -1,26 +1,74 @@
-# Angular specific
+
+# ======================================
+# ANGULAR
+# ======================================
+
+# Angular build
 /dist/
 /out-tsc/
 /tmp/
 /coverage/
-/e2e/test-output/
 /.angular/
-.angular/
-
-# Node modules and dependency files
-/node_modules/
-
-# Environment files
-/.env
-
-# Angular CLI and build artefacts
-/.angular-cli.json
 /.ng/
 
-# TypeScript cache
+# ======================================
+# NODE.JS
+# ======================================
+
+/node_modules/
+
+# ======================================
+# ENVIRONMENT FILES
+# ======================================
+
+.env
+.env.*
+!.env.example
+
+# ======================================
+# ANGULAR CLI
+# ======================================
+
+.angular-cli.json
+
+# ======================================
+# TYPESCRIPT CACHE
+# ======================================
+
 *.tsbuildinfo
 
-# Logs
+# ======================================
+# LOGS
+# ======================================
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+
+# ======================================
+# IDE AND EDITORS
+# ======================================
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ======================================
+# SYSTEM FILES
+# ======================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ======================================
+# TESTING
+# ======================================
+
+/e2e/test-output/
