@@ -201,38 +201,53 @@ buscar(event: Event): void {
   }
 
   // ELIMINAR MASCOTA
-  eliminar(mascota: Mascota): void {
+  
+eliminar(mascota: Mascota): void {
 
-    const dialogRef = this.dialog.open(ConfirmarDialog, {
-      width: '400px',
-      disableClose: true
-    });
+  const dialogRef = this.dialog.open(ConfirmarDialog, {
+    width: '400px',
+    disableClose: true
+  });
 
-    dialogRef.afterClosed().subscribe(confirmado => {
+  dialogRef.afterClosed().subscribe(confirmado => {
 
-      if (confirmado) {
+    if (confirmado) {
 
-        this.mascotaService.eliminar(mascota.id).subscribe({
+      this.mascotaService.eliminar(mascota.id).subscribe({
 
-          next: () => {
+        next: () => {
 
-            this.mensaje('Mascota eliminada correctamente');
+          this.mensaje('Mascota eliminada correctamente');
 
-            this.listar();
+          this.listar();
 
-          },
+        },
 
-          error: () => {
-            this.mensaje('Error al eliminar la mascota');
+        error: (error) => {
+
+          if (error.status === 409) {
+
+            this.mensaje(
+              error.error?.mensaje ||
+              'No se puede eliminar la mascota porque tiene consultas activas.'
+            );
+
+          } else {
+
+            this.mensaje('Ocurrió un error al eliminar la mascota. Intente nuevamente.');
+
           }
 
-        });
+        }
 
-      }
+      });
 
-    });
+    }
 
-  }
+  });
+
+}
+
 
   // MENSAJES
   private mensaje(texto: string): void {

@@ -7,6 +7,8 @@ import { AuthService } from '../../services/auth.service';
 
   standalone: true,
 
+  styleUrl: './administracion.css',
+
   template: `
     <div class="container">
 

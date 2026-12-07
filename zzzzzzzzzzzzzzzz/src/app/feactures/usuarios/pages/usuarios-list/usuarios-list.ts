@@ -45,6 +45,7 @@ export class UsuariosList implements OnInit {
     'nombreUsuario',
     'correo',
     'rol',
+    'estado',
     'acciones'
   ];
 

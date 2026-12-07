@@ -64,14 +64,15 @@ export class VeterinariosList implements OnInit {
     this.listar();
   }
 
- listar() {
+
+listar() {
   const consulta = {
-  pageNumber: this.paginaActual + 1,
-  pageSize: this.tamanioPagina,
-  nombreUsuario: this.filtro || undefined,
-  correo: this.filtro || undefined,
-  rol: this.filtro || undefined
-};
+    pageNumber: this.paginaActual + 1,
+    pageSize: this.tamanioPagina,
+    nombre: this.filtro || undefined,
+    apellido: this.filtro || undefined,
+    especialidad: this.filtro || undefined
+  };
 
   this.veterinarioServices.listarPaginado(consulta).subscribe({
     next: respuesta => {
@@ -83,6 +84,7 @@ export class VeterinariosList implements OnInit {
     error: () => this.mensaje('Error al cargar los veterinarios')
   });
 }
+
 
 buscar(event: Event): void {
 
@@ -159,32 +161,55 @@ cambiarPagina(event: PageEvent): void {
 
   }
 
-  eliminar(veterinario: Veterinario): void {
+  
+eliminar(veterinario: Veterinario): void {
 
-    const dialogRef = this.dialog.open(ConfirmarDialog, {
-      width: '400px',
-      disableClose: true
-    });
+  const dialogRef = this.dialog.open(ConfirmarDialog, {
+    width: '400px',
+    disableClose: true
+  });
 
-    dialogRef.afterClosed().subscribe(confirmado => {
+  dialogRef.afterClosed().subscribe(confirmado => {
 
-      if (confirmado) {
+    if (confirmado) {
 
-        this.veterinarioServices.eliminar(veterinario.id).subscribe({
-          next: () => {
-            this.mensaje('Veterinario eliminado correctamente');
-            this.listar();
-          },
-          error: () => {
-            this.mensaje('Error al eliminar el veterinario');
+      this.veterinarioServices.eliminar(veterinario.id).subscribe({
+
+        next: () => {
+
+          this.mensaje('Veterinario eliminado correctamente');
+
+          this.listar();
+
+        },
+
+        error: (error) => {
+
+          if (error.status === 409) {
+
+            this.mensaje(
+              error.error?.mensaje ||
+              'No se puede eliminar el veterinario porque tiene consultas registradas.'
+            );
+
+          } else {
+
+            this.mensaje(
+              'Ocurrió un error al eliminar el veterinario. Intente nuevamente.'
+            );
+
           }
-        });
 
-      }
+        }
 
-    });
+      });
 
-  }
+    }
+
+  });
+
+}
+
 
   private mensaje(texto: string): void {
 

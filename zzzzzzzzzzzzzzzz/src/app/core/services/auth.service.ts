@@ -152,18 +152,18 @@ export class AuthService {
 
   }
 
-  // DETERMINAR PÁGINA INICIAL SEGÚN ROL
-  obtenerRutaInicial(): string {
+// DETERMINAR PÁGINA INICIAL SEGÚN ROL
+obtenerRutaInicial(): string {
 
-    if (this.tieneRol('Administrador')) {
-      return '/administracion';
-    }
-
-    if (this.obtenerRol() === 'usuario') {
-      return '/mascotas';
-    }
-
-    return '/inicio';
+  if (this.tieneRol('Administrador')) {
+    return '/administracion';
   }
+
+  if (this.tieneRol('Usuario')) {
+    return '/mascotas';
+  }
+
+  return '/login';
+}
 
 }

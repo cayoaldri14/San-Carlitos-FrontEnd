@@ -202,38 +202,55 @@ export class PropietariosList {
   }
 
   // ELIMINAR PROPIETARIO
-  eliminar(propietario: Propietario): void {
+  
+eliminar(propietario: Propietario): void {
 
-    const dialogRef = this.dialog.open(ConfirmarDialog, {
-      width: '400px',
-      disableClose: true
-    });
+  const dialogRef = this.dialog.open(ConfirmarDialog, {
+    width: '400px',
+    disableClose: true
+  });
 
-    dialogRef.afterClosed().subscribe(confirmado => {
+  dialogRef.afterClosed().subscribe(confirmado => {
 
-      if (confirmado) {
+    if (confirmado) {
 
-        this.propietarioService.eliminar(propietario.id).subscribe({
+      this.propietarioService.eliminar(propietario.id).subscribe({
 
-          next: () => {
+        next: () => {
 
-            this.mensaje('Propietario eliminado correctamente');
+          this.mensaje('Propietario eliminado correctamente');
 
-            this.listar();
+          this.listar();
 
-          },
+        },
 
-          error: () => {
-            this.mensaje('Error al eliminar el propietario');
+        error: (error) => {
+
+          if (error.status === 409) {
+
+            this.mensaje(
+              error.error?.mensaje ||
+              'No se puede eliminar el propietario porque tiene mascotas activas.'
+            );
+
+          } else {
+
+            this.mensaje(
+              'Ocurrió un error al eliminar el propietario. Intente nuevamente.'
+            );
+
           }
 
-        });
+        }
 
-      }
+      });
 
-    });
+    }
 
-  }
+  });
+
+}
+
 
   // MENSAJES
   private mensaje(texto: string): void {

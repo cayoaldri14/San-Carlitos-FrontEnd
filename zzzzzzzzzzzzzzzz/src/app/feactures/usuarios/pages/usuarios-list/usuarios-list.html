@@ -1,13 +1,12 @@
+
 <div class="contenedor">
 
   <!-- ENCABEZADO PRINCIPAL -->
   <header class="encabezado-principal">
-
     <div class="encabezado-info">
       <h1>Gestión de usuarios</h1>
       <p>Administración y seguimiento de usuarios registrados</p>
     </div>
-
   </header>
 
   <!-- BUSCADOR -->
@@ -21,7 +20,6 @@
     <div class="campos-busqueda">
 
       <mat-form-field appearance="outline" class="buscador">
-
         <mat-label>Buscar usuario</mat-label>
 
         <input
@@ -30,7 +28,6 @@
           (keyup)="buscar($event)">
 
         <mat-icon matSuffix>person_search</mat-icon>
-
       </mat-form-field>
 
       <button
@@ -40,11 +37,9 @@
 
         <mat-icon>add</mat-icon>
         Nuevo usuario
-
       </button>
 
     </div>
-
   </section>
 
   <!-- REGISTRO DE USUARIOS -->
@@ -71,6 +66,7 @@
         <!-- ID -->
         <ng-container matColumnDef="id">
           <th mat-header-cell *matHeaderCellDef>ID</th>
+
           <td mat-cell *matCellDef="let element">
             <span class="numero-id">{{element.id}}</span>
           </td>
@@ -79,6 +75,7 @@
         <!-- NOMBRE DE USUARIO -->
         <ng-container matColumnDef="nombreUsuario">
           <th mat-header-cell *matHeaderCellDef>Nombre de usuario</th>
+
           <td mat-cell *matCellDef="let element">
             <div class="dato-usuario">
               <mat-icon>person</mat-icon>
@@ -90,6 +87,7 @@
         <!-- CORREO -->
         <ng-container matColumnDef="correo">
           <th mat-header-cell *matHeaderCellDef>Correo electrónico</th>
+
           <td mat-cell *matCellDef="let element">
             {{element.correo}}
           </td>
@@ -98,10 +96,39 @@
         <!-- ROL -->
         <ng-container matColumnDef="rol">
           <th mat-header-cell *matHeaderCellDef>Rol</th>
+
           <td mat-cell *matCellDef="let element">
-            <span class="etiqueta-rol">{{element.rol}}</span>
+            <span class="etiqueta-rol">
+              {{element.rol}}
+            </span>
           </td>
         </ng-container>
+
+       <!-- ESTADO -->
+<ng-container matColumnDef="estado">
+  <th mat-header-cell *matHeaderCellDef>Estado</th>
+
+  <td mat-cell *matCellDef="let element">
+
+    <span
+      [style.background-color]="element.activo ? '#dcfce7' : '#fee2e2'"
+      [style.color]="element.activo ? '#15803d' : '#dc2626'"
+      style="
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        min-width: 65px;
+        text-align: center;
+      ">
+
+      {{ element.activo ? 'Activo' : 'Inactivo' }}
+
+    </span>
+
+  </td>
+</ng-container>
 
         <!-- ACCIONES -->
         <ng-container matColumnDef="acciones">
@@ -116,6 +143,7 @@
               class="btn-editar"
               matTooltip="Editar usuario"
               (click)="editar(element)">
+
               <mat-icon>edit</mat-icon>
             </button>
 
@@ -125,11 +153,11 @@
               class="btn-eliminar"
               matTooltip="Eliminar usuario"
               (click)="eliminar(element)">
+
               <mat-icon>delete</mat-icon>
             </button>
 
           </td>
-
         </ng-container>
 
         <!-- FILAS -->
@@ -139,7 +167,7 @@
 
         <!-- SIN DATOS -->
         <tr *matNoDataRow>
-          <td colspan="5" class="sin-datos">
+          <td colspan="6" class="sin-datos">
             No se encontraron usuarios.
           </td>
         </tr>

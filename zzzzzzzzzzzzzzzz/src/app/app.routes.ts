@@ -186,7 +186,45 @@ export const routes: Routes = [
         data: {
           roles: ['Administrador']
         }
-      }
+      },
+
+
+      // ======================================
+// INGRESOS VETERINARIOS: SOLO ADMINISTRADOR
+// ======================================
+{
+  path: 'reportes/ingresos-veterinarios',
+
+  loadComponent: () => import(
+    './feactures/reportes/pages/ingresos-veterinarios/ingresos-veterinarios'
+  ).then(m => m.IngresosVeterinarios),
+
+  canActivate: [roleGuard],
+
+  data: {
+    roles: ['Administrador']
+  }
+},
+
+
+// ======================================
+// AGENDA DIARIA: SOLO ADMINISTRADOR
+// ======================================
+{
+  path: 'reportes/agenda-diaria',
+
+  loadComponent: () => import(
+    './feactures/reportes/pages/agenda-diaria/agenda-diaria'
+  ).then(m => m.AgendaDiariaComponent),
+
+  canActivate: [roleGuard],
+
+  data: {
+    roles: ['Administrador']
+  }
+}
+
+
 
     ]
   },

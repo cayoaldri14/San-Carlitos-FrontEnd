@@ -1,1 +1,86 @@
-<p>inicio works!</p>
+
+<div class="container">
+
+  <!-- BIENVENIDA -->
+  <section class="bienvenida">
+
+    <div class="bienvenida-texto">
+      <span class="subtitulo">SISTEMA DE GESTIÓN VETERINARIA</span>
+
+      <h1>Panel principal</h1>
+
+      <p>
+        ¡Bienvenido nuevamente!
+        Nos alegra tenerte en SanCarlitos.
+      </p>
+    </div>
+
+    <div class="icono-bienvenida">
+      <span>🐾</span>
+    </div>
+
+  </section>
+
+  <!-- INFORMACIÓN DEL USUARIO -->
+  <section class="contenido">
+
+    <div class="tarjeta-usuario">
+
+      <div class="icono-usuario">
+        <span>👤</span>
+      </div>
+
+      <div class="informacion">
+        <span class="etiqueta">USUARIO ACTUAL</span>
+
+        <h2>
+          {{ authService.usuario()?.nombreUsuario }}
+        </h2>
+
+        <p>Usuario conectado al sistema</p>
+      </div>
+
+      <div class="estado">
+        <span class="punto"></span>
+        Activo
+      </div>
+
+    </div>
+
+    <div class="tarjeta-rol">
+
+      <div class="icono-rol">
+        <span>🛡️</span>
+      </div>
+
+      <div class="informacion">
+        <span class="etiqueta">ROL DEL SISTEMA</span>
+
+        <h2>
+          {{ authService.obtenerRol() }}
+        </h2>
+
+        <p>Permisos y acceso asignados</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MENSAJE INFORMATIVO -->
+  <section class="mensaje">
+
+    <div class="mensaje-icono">🐶</div>
+
+    <div>
+      <h3>SanCarlitos Veterinaria</h3>
+
+      <p>
+        Administra consultas, mascotas, propietarios,
+        veterinarios y tratamientos desde un solo lugar.
+      </p>
+    </div>
+
+  </section>
+
+</div>

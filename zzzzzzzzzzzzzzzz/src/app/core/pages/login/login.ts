@@ -58,67 +58,54 @@ export class Login {
 
   });
 
-  iniciarSesion(): void {
+  
+iniciarSesion(): void {
 
-    if (this.formulario.invalid) {
+  if (this.formulario.invalid) {
+    this.formulario.markAllAsTouched();
+    return;
+  }
 
-      this.formulario.markAllAsTouched();
+  this.cargando = true;
+  this.mensajeError = '';
 
-      return;
+  const datos = this.formulario.getRawValue();
 
-    }
+  this.authService.login(datos).subscribe({
 
-    this.cargando = true;
+    next: () => {
 
-    this.mensajeError = '';
+      this.cargando = false;
 
-    const datos = this.formulario.getRawValue();
+      // REDIRIGIR SEGÚN EL ROL DEL USUARIO
+      const ruta = this.authService.obtenerRutaInicial();
 
-    this.authService.login(datos).subscribe({
+      this.router.navigateByUrl(ruta);
 
-      next: () => {
+    },
 
-        this.cargando = false;
+    error: (error) => {
 
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+      this.cargando = false;
 
-        // EVITAR REDIRECCIONES EXTERNAS
-        if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) {
+      if (error.status === 401) {
 
-          this.router.navigateByUrl(returnUrl);
+        this.mensajeError = 'Usuario o contraseña incorrectos.';
 
-        } else {
+      } else if (error.status === 0) {
 
-          this.router.navigateByUrl(
-            this.authService.obtenerRutaInicial()
-          );
+        this.mensajeError = 'No se pudo conectar con el servidor.';
 
-        }
+      } else {
 
-      },
-
-      error: (error) => {
-
-        this.cargando = false;
-
-        if (error.status === 401) {
-
-          this.mensajeError = 'Usuario o contraseña incorrectos.';
-
-        } else if (error.status === 0) {
-
-          this.mensajeError = 'No se pudo conectar con el servidor.';
-
-        } else {
-
-          this.mensajeError = 'Ocurrió un error al iniciar sesión.';
-
-        }
+        this.mensajeError = 'Ocurrió un error al iniciar sesión.';
 
       }
 
-    });
+    }
 
-  }
+  });
+
+}
 
 }

@@ -348,4 +348,28 @@ mat-paginator ::ng-deep .mat-mdc-paginator-container {
   .btn-nuevo-usuario {
     width: 100%;
   }
+
+.etiqueta-estado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.estado-activo {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.estado-inactivo {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+
 }

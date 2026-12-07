@@ -1,3 +1,4 @@
+
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -6,14 +7,18 @@ import {
   Validators
 } from '@angular/forms';
 
-import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import {
+  MatDialogModule,
+  MatDialogRef,
+  MAT_DIALOG_DATA
+} from '@angular/material/dialog';
+
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+
 import { Propietario } from '../../models/propietario';
-
-
 
 @Component({
   selector: 'app-propietario-form',
@@ -45,8 +50,7 @@ export class PropietarioForm implements OnInit {
     apellido: ['', Validators.required],
     celular: ['', Validators.required],
     direccion: ['', Validators.required],
-    correo: ['', Validators.required],
-    fechaRegistro: ['', Validators.required]
+    correo: ['', [Validators.required, Validators.email]]
   });
 
   ngOnInit(): void {
@@ -60,8 +64,7 @@ export class PropietarioForm implements OnInit {
         apellido: this.propietario.apellido,
         celular: this.propietario.celular,
         direccion: this.propietario.direccion,
-        correo: this.propietario.correo,
-        fechaRegistro: this.propietario.fechaRegistro
+        correo: this.propietario.correo
       });
 
     }
@@ -84,5 +87,3 @@ export class PropietarioForm implements OnInit {
   }
 
 }
-
-

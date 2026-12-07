@@ -1,5 +1,6 @@
 import {
-  ApplicationConfig
+  ApplicationConfig,
+  LOCALE_ID
 } from '@angular/core';
 
 import {
@@ -11,23 +12,24 @@ import {
   withInterceptors
 } from '@angular/common/http';
 
-import { routes } from './app.routes';
+import { registerLocaleData } from '@angular/common';
+import localeEsBo from '@angular/common/locales/es-BO';
 
+import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth-interceptor';
 
+registerLocaleData(localeEsBo);
+
 export const appConfig: ApplicationConfig = {
-
   providers: [
-
     provideRouter(routes),
 
     provideHttpClient(
       withInterceptors([
         authInterceptor
       ])
-    )
+    ),
 
+    { provide: LOCALE_ID, useValue: 'es-BO' }
   ]
-
 };
-

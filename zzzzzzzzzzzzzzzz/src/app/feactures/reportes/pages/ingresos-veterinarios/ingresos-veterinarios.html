@@ -1,0 +1,399 @@
+
+<div class="container">
+
+  <!-- BANNER SUPERIOR CON IMAGEN -->
+  <div class="encabezado-principal">
+    <div class="encabezado-info">
+      <h1>Reporte de Veterinarios</h1>
+      <p>Control de ingresos y atenciones veterinarias</p>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO Y BOTÓN IMPRIMIR -->
+  <div class="encabezado">
+
+    <div>
+      <h1>Reporte de Veterinarios</h1>
+      <p>Resumen de ingresos y atenciones por veterinario</p>
+    </div>
+
+    <button
+      class="btn-imprimir"
+      type="button"
+      (click)="imprimirReporte()"
+      [disabled]="!buscado || cargando || !resumenGeneral">
+
+      <span class="material-icons">print</span>
+      Imprimir reporte
+
+    </button>
+
+  </div>
+
+  <!-- FILTROS -->
+  <div class="card filtros">
+
+    <h2>Filtrar reporte</h2>
+
+    <div class="filtros-contenido">
+
+      <div class="campo">
+        <label for="fechaInicio">Fecha de inicio</label>
+
+        <input
+          type="date"
+          id="fechaInicio"
+          [(ngModel)]="fechaInicio">
+      </div>
+
+      <div class="campo">
+        <label for="fechaFin">Fecha de fin</label>
+
+        <input
+          type="date"
+          id="fechaFin"
+          [(ngModel)]="fechaFin">
+      </div>
+
+      <button
+        class="btn-buscar"
+        type="button"
+        (click)="buscar()"
+        [disabled]="cargando">
+
+        <span class="material-icons">search</span>
+        {{ cargando ? 'Generando...' : 'Generar reporte' }}
+
+      </button>
+
+    </div>
+
+    <!-- FILTROS ADICIONALES -->
+    <div class="filtros-contenido filtros-adicionales">
+
+      <div class="campo">
+        <label for="veterinarioNombre">
+          Nombre del veterinario
+        </label>
+
+        <input
+          type="text"
+          id="veterinarioNombre"
+          placeholder="Buscar veterinario..."
+          [(ngModel)]="veterinarioNombre">
+      </div>
+
+      <div class="campo">
+        <label for="ordenarPor">Ordenar por</label>
+
+        <select
+          id="ordenarPor"
+          [(ngModel)]="ordenarPor">
+
+          <option value="Id">Predeterminado</option>
+          <option value="VeterinarioNombre">Nombre</option>
+          <option value="CantidadConsultas">Cantidad de consultas</option>
+          <option value="IngresoTotal">Ingreso total</option>
+
+        </select>
+      </div>
+
+      <div class="campo campo-checkbox">
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="descendente">
+          Orden descendente
+        </label>
+      </div>
+
+    </div>
+
+    <!-- MENSAJE DE ERROR -->
+    <div class="mensaje-error" *ngIf="mensajeError">
+
+      <span class="material-icons">error_outline</span>
+      {{ mensajeError }}
+
+    </div>
+
+  </div>
+
+  <!-- INDICADOR DE CARGA -->
+  <div class="cargando" *ngIf="cargando">
+
+    <div class="spinner"></div>
+    <p>Generando reporte de ingresos...</p>
+
+  </div>
+
+  <!-- RESULTADOS -->
+  <ng-container
+    *ngIf="buscado && !cargando && resumenGeneral">
+
+    <!-- TARJETAS DE RESUMEN -->
+    <div class="resumen">
+
+      <!-- TOTAL DE INGRESOS -->
+      <div class="card tarjeta-resumen azul">
+
+        <div class="tarjeta-icono">
+          <span class="material-icons">payments</span>
+        </div>
+
+        <div>
+          <p>Total de ingresos</p>
+
+          <h2>
+            {{ resumenGeneral.ingresoTotal | number:'1.2-2' }} Bs
+          </h2>
+        </div>
+
+      </div>
+
+      <!-- INGRESOS POR CONSULTAS -->
+      <div class="card tarjeta-resumen verde">
+
+        <div class="tarjeta-icono">
+          <span class="material-icons">medical_services</span>
+        </div>
+
+        <div>
+          <p>Ingresos por consultas</p>
+
+          <h2>
+            {{ resumenGeneral.ingresosConsultas | number:'1.2-2' }} Bs
+          </h2>
+        </div>
+
+      </div>
+
+      <!-- INGRESOS POR TRATAMIENTOS -->
+      <div class="card tarjeta-resumen naranja">
+
+        <div class="tarjeta-icono">
+          <span class="material-icons">medication</span>
+        </div>
+
+        <div>
+          <p>Ingresos por tratamientos</p>
+
+          <h2>
+            {{ resumenGeneral.ingresosTratamientos | number:'1.2-2' }} Bs
+          </h2>
+        </div>
+
+      </div>
+
+      <!-- VETERINARIOS ATENDIDOS -->
+      <div class="card tarjeta-resumen morado">
+
+        <div class="tarjeta-icono">
+          <span class="material-icons">groups</span>
+        </div>
+
+        <div>
+          <p>Veterinarios atendidos</p>
+
+          <h2>{{ totalCount }}</h2>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TABLA DE INGRESOS -->
+    <div class="card tabla-card">
+
+      <div class="tabla-encabezado">
+
+        <div>
+          <h2>Ingresos por veterinario</h2>
+
+          <p>
+            Periodo:
+            {{ fechaInicio | date:'dd/MM/yyyy' }}
+            al
+            {{ fechaFin | date:'dd/MM/yyyy' }}
+          </p>
+        </div>
+
+        <span class="cantidad">
+          {{ resumenGeneral.cantidadConsultas }} consultas
+        </span>
+
+      </div>
+
+      <!-- TABLA -->
+      <div
+        class="tabla-contenedor"
+        *ngIf="ingresos.length > 0">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Veterinario</th>
+              <th>Cantidad de consultas</th>
+              <th>Ingresos consultas</th>
+              <th>Ingresos tratamientos</th>
+              <th>Ingreso total</th>
+              <th>Promedio por consulta</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let item of ingresos">
+
+              <td class="nombre-veterinario">
+                <span class="material-icons">person</span>
+                {{ item.veterinarioNombre }}
+              </td>
+
+              <td>
+                {{ item.cantidadConsultas }}
+              </td>
+
+              <td>
+                {{ item.ingresosConsultas | number:'1.2-2' }} Bs
+              </td>
+
+              <td>
+                {{ item.ingresosTratamientos | number:'1.2-2' }} Bs
+              </td>
+
+              <td class="ingreso-total">
+                {{ item.ingresoTotal | number:'1.2-2' }} Bs
+              </td>
+
+              <td>
+                {{ item.promedioPorConsulta | number:'1.2-2' }} Bs
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- SIN REGISTROS EN LA PÁGINA -->
+      <div
+        class="sin-registros"
+        *ngIf="ingresos.length === 0">
+
+        <span class="material-icons">search_off</span>
+
+        <p>
+          No se encontraron veterinarios con los filtros seleccionados.
+        </p>
+
+      </div>
+
+      <!-- PAGINACIÓN -->
+      <div
+        class="paginacion"
+        *ngIf="totalCount > 0">
+
+        <div class="paginacion-info">
+
+          <span>
+            Página {{ pageNumber }} de {{ totalPages }}
+          </span>
+
+          <span>
+            Total de registros: {{ totalCount }}
+          </span>
+
+        </div>
+
+        <div class="paginacion-controles">
+
+          <label for="pageSize">Mostrar:</label>
+
+          <select
+            id="pageSize"
+            [ngModel]="pageSize"
+            (ngModelChange)="cambiarPagina(1, $event)"
+            [disabled]="cargando">
+
+            <option [ngValue]="5">5</option>
+            <option [ngValue]="10">10</option>
+            <option [ngValue]="15">15</option>
+            <option [ngValue]="20">20</option>
+
+          </select>
+
+          <button
+            type="button"
+            (click)="cambiarPagina(pageNumber - 1, pageSize)"
+            [disabled]="pageNumber <= 1 || cargando">
+
+            <span class="material-icons">chevron_left</span>
+
+          </button>
+
+          <button
+            type="button"
+            (click)="cambiarPagina(pageNumber + 1, pageSize)"
+            [disabled]="pageNumber >= totalPages || cargando">
+
+            <span class="material-icons">chevron_right</span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+  <!-- SIN RESULTADOS GENERALES -->
+  <div
+    class="card sin-resultados"
+    *ngIf="buscado && !cargando && resumenGeneral &&
+           totalCount === 0 && !mensajeError">
+
+    <span class="material-icons">bar_chart</span>
+
+    <h2>No se encontraron ingresos</h2>
+
+    <p>
+      No existen registros de ingresos veterinarios
+      para el periodo y los filtros seleccionados.
+    </p>
+
+  </div>
+
+  <!-- ERROR AL GENERAR REPORTE -->
+  <div
+    class="card sin-resultados"
+    *ngIf="buscado && !cargando && mensajeError">
+
+    <span class="material-icons">error_outline</span>
+
+    <h2>No se pudo generar el reporte</h2>
+
+    <p>{{ mensajeError }}</p>
+
+  </div>
+
+  <!-- ESTADO INICIAL -->
+  <div class="card estado-inicial" *ngIf="!buscado">
+
+    <span class="material-icons">analytics</span>
+
+    <h2>Reporte de ingresos veterinarios</h2>
+
+    <p>
+      Selecciona una fecha de inicio y una fecha de fin
+      para consultar los ingresos de los veterinarios.
+    </p>
+
+  </div>
+
+</div>
